@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wedding Invitation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Tap to open"><meta property="og:type" content="website"><meta property="og:url" content="https://usama-sh63.github.io/wedding-invitation/sample-1.html"><meta property="og:title" content="Wedding Invitation"><meta property="og:description" content="Tap to open"><meta property="og:image" content="https://usama-sh63.github.io/wedding-invitation/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;background:#eef0f6;color:#28344a;font:18px/1.6 Georgia,serif;text-align:center}#gate{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;padding:24px;background:#eef0f6}#gate img{width:min(92vw,520px);border-radius:10px}#gate p{margin:18px 0 0;max-width:420px}</style></head><body>
+<div id="gate"><p id="msg"></p></div>
+<script>
+(async()=>{const gate=document.getElementById('gate'),no=()=>{const i=new Image();i.src='share.jpg';i.alt='';gate.prepend(i);document.getElementById('msg').innerHTML='This invitation is private. Please open it with the full link you received.<br><span lang="ur" dir="rtl">یہ دعوت نامہ نجی ہے۔ براہِ کرم وہی مکمل لنک کھولیے جو آپ کو بھیجا گیا ہے۔</span>'};
+try{const k=location.hash.slice(1).replace(/[^A-Za-z0-9_-]/g,'');if(k.length!==43)return no();
+const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const d=new Uint8Array(await(await fetch('card.bin',{cache:'no-cache'})).arrayBuffer()),p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},key,d.subarray(12)));
+const n=new DataView(p.buffer).getUint32(0),h=JSON.parse(new TextDecoder().decode(p.subarray(4,4+n)));let o=4+n;const V=window.VAULT={},txt={};
+for(const[f,l,t]of h.files){const b=p.subarray(o,o+l);o+=l;if(/^(style\.css|app\.js)$/.test(f))txt[f]=new TextDecoder().decode(b);else V[f]=URL.createObjectURL(new Blob([b],{type:t}))}
+const s=document.createElement('style');s.textContent=txt['style.css'].replace(/url\((img\/[^)]+)\)/g,(m,f)=>'url('+(V[f]||f)+')');document.head.append(s);
+const c=document.createElement('script');c.type='application/json';c.id='cfg';c.textContent=JSON.stringify({...h.cfg,music:"joy"});document.body.append(c);
+const a=document.createElement('script');a.textContent=txt['app.js'];document.body.append(a);gate.remove()}catch(e){no()}})();
+</script></body></html>
